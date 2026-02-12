@@ -1,7 +1,7 @@
 <script>
 	import CardDisplay from './CardDisplay.svelte';
 
-	let { cards = [], title = 'Main Deck', min = 0, max = 60, onremove = null, onselect = null } = $props();
+	let { cards = [], title = 'Main Deck', min = 0, max = 60, onremove = null, onselect = null, formatInfo = null } = $props();
 
 	let count = $derived(cards.length);
 	let isValid = $derived(min > 0 ? count >= min && count <= max : count <= max);
@@ -30,6 +30,7 @@
 				<CardDisplay
 					{card}
 					size="sm"
+					formatLabel={formatInfo ? formatInfo(card) : null}
 					onclick={() => {
 						if (onselect) onselect(card);
 						else if (onremove) onremove(i);

@@ -6,7 +6,8 @@
 	const nav = [
 		{ label: 'Search', href: '/search' },
 		{ label: 'Deck Builder', href: '/deck-builder' },
-		{ label: 'Generator', href: '/generator' }
+		{ label: 'Master Duel', href: '/generator/master-duel' },
+		{ label: 'Paper', href: '/generator/paper' }
 	];
 </script>
 

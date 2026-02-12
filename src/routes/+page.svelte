@@ -1,5 +1,5 @@
 <svelte:head>
-	<title>YGO Deck - Master Duel Deck Generator</title>
+	<title>YGO Deck - Yu-Gi-Oh! Deck Generator</title>
 </svelte:head>
 
 <div class="mx-auto max-w-5xl px-4 py-16">
@@ -10,13 +10,13 @@
 			YGO <span class="text-gold">Deck</span> Generator
 		</h1>
 		<p class="relative mx-auto max-w-2xl text-lg text-text-dim">
-			Build, search, and generate optimal decks for Yu-Gi-Oh! Master Duel.
-			Powered by <span class="text-gold">Master Duel Meta</span> & <span class="text-gold">YGOProDeck</span> data.
+			Build, search, and generate optimal decks for Yu-Gi-Oh!
+			Powered by <span class="text-gold">Master Duel Meta</span>, <span class="text-gold">Yu-Gi-Oh! Meta</span> & <span class="text-gold">YGOProDeck</span> data.
 		</p>
 	</section>
 
 	<!-- Features -->
-	<section class="grid gap-6 md:grid-cols-3">
+	<section class="grid gap-6 md:grid-cols-2">
 		<a
 			href="/search"
 			class="group rounded-xl border border-border bg-surface p-6 transition-all hover:border-gold/40 hover:shadow-lg hover:shadow-gold/5"
@@ -48,7 +48,22 @@
 		</a>
 
 		<a
-			href="/generator"
+			href="/generator/master-duel"
+			class="group rounded-xl border border-gold/20 bg-surface p-6 transition-all hover:border-gold/40 hover:shadow-lg hover:shadow-gold/5"
+		>
+			<div class="mb-3">
+				<svg class="h-8 w-8 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+				</svg>
+			</div>
+			<h2 class="mb-2 text-xl font-semibold text-text group-hover:text-gold">Master Duel</h2>
+			<p class="text-sm text-text-dim">
+				Auto-generate competitive decks from Master Duel Meta tournament data.
+			</p>
+		</a>
+
+		<a
+			href="/generator/paper"
 			class="group rounded-xl border border-gold/20 bg-surface p-6 transition-all hover:border-gold/40 hover:shadow-lg hover:shadow-gold/5"
 		>
 			<div class="mb-3">
@@ -56,9 +71,9 @@
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
 				</svg>
 			</div>
-			<h2 class="mb-2 text-xl font-semibold text-text group-hover:text-gold">Deck Generator</h2>
+			<h2 class="mb-2 text-xl font-semibold text-text group-hover:text-gold">Paper (TCG/OCG)</h2>
 			<p class="text-sm text-text-dim">
-				Auto-generate competitive decks using real meta data from Master Duel Meta tournaments.
+				Browse top tournament winning decklists from Yu-Gi-Oh! Meta for TCG and OCG formats.
 			</p>
 		</a>
 	</section>

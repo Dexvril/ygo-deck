@@ -1,5 +1,5 @@
 <script>
-	import { searchCards } from '$lib/services/api.js';
+	import { searchCards, searchRelatedCards } from '$lib/services/api.js';
 	import {
 		deck,
 		addCard,
@@ -25,6 +25,7 @@
 	let currentFilters = $state({});
 	let offset = $state(0);
 	let toast = $state('');
+	let includeArchetype = $state(false);
 	const NUM = 20;
 
 	async function handleSearch(query) {
@@ -43,12 +44,14 @@
 		if (!currentQuery && !currentFilters.type) return;
 		loading = true;
 		try {
-			const data = await searchCards({
+			const searchFn = includeArchetype && currentQuery ? searchRelatedCards : searchCards;
+			const data = await searchFn({
 				fname: currentQuery || undefined,
 				type: currentFilters.type || undefined,
 				attribute: currentFilters.attribute || undefined,
 				race: currentFilters.race || undefined,
 				level: currentFilters.level || undefined,
+				link: currentFilters.link || undefined,
 				sort: currentFilters.sort || undefined,
 				num: NUM,
 				offset
@@ -85,6 +88,14 @@
 		const ok = addToSide(card);
 		showToast(ok ? `Added ${card.name} to side` : `Cannot add ${card.name} to side`);
 	}
+
+	function toggleArchetype() {
+		includeArchetype = !includeArchetype;
+		if (currentQuery) {
+			offset = 0;
+			doSearch(false);
+		}
+	}
 </script>
 
 <svelte:head>
@@ -110,7 +121,18 @@
 		<div>
 			<div class="mb-4 space-y-3">
 				<CardSearch placeholder="Search cards to add..." onsearch={handleSearch} />
-				<FilterPanel onchange={handleFilter} />
+				<div class="flex flex-wrap items-center gap-3">
+					<FilterPanel onchange={handleFilter} />
+					<button
+						class="rounded-lg border px-3 py-2 text-sm font-medium transition-colors {includeArchetype
+							? 'border-gold/50 bg-gold/10 text-gold'
+							: 'border-border bg-surface-2 text-text-dim hover:border-gold/30 hover:text-text'}"
+						onclick={toggleArchetype}
+						title="Include cards from the same archetype"
+					>
+						Include Archetype
+					</button>
+				</div>
 			</div>
 
 			<CardGrid

@@ -94,10 +94,10 @@ async function fetchMdmTopDecks(archetype) {
 	return fetchCached(url, `mdm:topdecks:${archetype}:${threeMonthsAgo}`);
 }
 
-/** Look up a card by name on ygoprodeck and return full card data */
+/** Look up a card by name on ygoprodeck and return full card data with misc info */
 async function lookupCardByName(name) {
-	const url = `${YGOPRODECK}/cardinfo.php?name=${encodeURIComponent(name)}`;
-	const data = await fetchCached(url, `ygopro:name:${name}`, 24 * 60 * 60 * 1000);
+	const url = `${YGOPRODECK}/cardinfo.php?name=${encodeURIComponent(name)}&misc=yes`;
+	const data = await fetchCached(url, `ygopro:name:misc:${name}`, 24 * 60 * 60 * 1000);
 	return data?.data?.[0] || null;
 }
 
@@ -148,11 +148,31 @@ async function buildFromMdm(archetype) {
 		return resolved;
 	}
 
-	const [mainDeck, extraDeck, sideDeck] = await Promise.all([
+	const [rawMain, rawExtra, rawSide] = await Promise.all([
 		resolveCards(best.main),
 		resolveCards(best.extra),
 		resolveCards(best.side)
 	]);
+
+	// 2.5) Enforce banlist limits on resolved cards
+	function enforceBanlist(cards) {
+		const counts = {};
+		const filtered = [];
+		for (const card of cards) {
+			const max = getMaxCopies(card);
+			if (max === 0) continue; // Skip forbidden cards
+			const current = counts[card.id] || 0;
+			if (current < max) {
+				counts[card.id] = current + 1;
+				filtered.push(card);
+			}
+		}
+		return filtered;
+	}
+
+	const mainDeck = enforceBanlist(rawMain);
+	const extraDeck = enforceBanlist(rawExtra);
+	const sideDeck = enforceBanlist(rawSide);
 
 	// 3) Get meta info
 	let metaInfo = null;

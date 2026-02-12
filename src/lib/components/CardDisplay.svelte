@@ -1,8 +1,9 @@
 <script>
 	import { getCardImageUrl } from '$lib/services/api.js';
 	import BanlistBadge from './BanlistBadge.svelte';
+	import FormatBadge from './FormatBadge.svelte';
 
-	let { card, size = 'md', onclick = null } = $props();
+	let { card, size = 'md', onclick = null, formatLabel = null } = $props();
 
 	const sizes = {
 		sm: 'w-16',
@@ -27,6 +28,11 @@
 	{#if banStatus}
 		<div class="absolute top-0.5 right-0.5">
 			<BanlistBadge status={banStatus} />
+		</div>
+	{/if}
+	{#if formatLabel}
+		<div class="absolute bottom-0 left-0 right-0 bg-black/70 py-0.5 text-center">
+			<FormatBadge format={formatLabel} />
 		</div>
 	{/if}
 </button>

@@ -79,6 +79,14 @@ export const EXTRA_DECK_TYPES = [
 
 export const LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 
+export const LINK_RATINGS = [1, 2, 3, 4, 5, 6];
+
+export const LEVEL_CATEGORIES = [
+	{ value: 'lvl', label: 'Lvl' },
+	{ value: 'rank', label: 'Rank' },
+	{ value: 'link', label: 'Link' }
+];
+
 export const SORT_OPTIONS = [
 	{ value: '', label: 'Default' },
 	{ value: 'name', label: 'Name' },
